@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 import agent
 
-app = FastAPI(title="PIPO2CPI", version="1.0.0")
+app = FastAPI(title="PIPO2CPI", version="1.0.0", telemetry={"tracing": False, "metrics": False, "logs": False})  # Vercel's OpenTelemetry clashes with FastAPI telemetry
 FRONTEND = Path(__file__).parent / "frontend" / "src" / "App.jsx"
 
 # Minimal shell so the single App.jsx runs without a build step (React + Babel from CDN).

@@ -713,8 +713,8 @@ def pipo_configured() -> bool:
     return bool(PIPO_BASE_URL and PIPO_USER and PIPO_PASSWORD)
 
 
-# ---- built-in test data: used only when no real PI/PO is configured (e.g. on Vercel), unless PIPO_DEMO_MODE=false
-PIPO_DEMO_MODE = os.getenv("PIPO_DEMO_MODE", "true").strip().lower() not in ("false", "0", "no")
+# ---- built-in test data: off by default (Get scenarios then shows no data); the evals still use it. PIPO_DEMO_MODE=true turns it on.
+PIPO_DEMO_MODE = os.getenv("PIPO_DEMO_MODE", "false").strip().lower() not in ("false", "0", "no")
 DEMO_URL = "demo://s45-test-data"
 
 # interface -> sender, description, QoS, sender channel, receivers [(component, interface, mapping, channel)], routing

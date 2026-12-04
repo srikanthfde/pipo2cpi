@@ -56,15 +56,15 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--muted);font-size:12.5p
 @media(max-width:1000px){.grid{grid-template-columns:1fr}}
 `;
 
-const EXAMPLE_ICO = {
-  po_system: "Q45 (7.50)",
+const EMPTY_ICO = {
+  po_system: "",
   sender_party: "",
-  sender_component: "BS_SRC_CL100",
-  sender_interface: "MaterialERPAvailabilityQueryResponse_Out",
-  namespace: "urn:example.com:MarketingBusiness:GlobalDataTypes",
+  sender_component: "",
+  sender_interface: "",
+  namespace: "",
   receiver_component: "",
   naming_prefix: "",
-  po_export: "Integrated Configuration, synchronous (Best Effort). Sender channel SOAP. Receiver channel SOAP.",
+  po_export: "",
   mapping_code: "",
   sample_input: "",
   expected_output: "",
@@ -227,7 +227,7 @@ function ScenarioBrowser({ meta, onPick, onDetails }) {
       </div>
       {!meta.pipo?.configured && !data && !error && (
         <p className="sub" style={{ margin: "10px 0 0" }}>{meta.pipo?.demo
-          ? `${system} is not connected here, so Get scenarios returns built-in test scenarios. The real ${system} works when PIPO2CPI runs on your PC on the company network or VPN, with the ${system} settings in .env.`
+          ? `${system} is not connected here. Get scenarios works when PIPO2CPI runs on your PC on the company network or VPN, with the ${system} settings in .env.`
           : `${system} is only reachable when PIPO2CPI runs on your PC on the company network or VPN, with the ${system} settings in .env.`}</p>
       )}
       {data?.demo && <p className="sub" style={{ margin: "10px 0 0", fontSize: 12 }}>These are built-in test scenarios, not read from a real {system} system.</p>}
@@ -266,7 +266,7 @@ function ScenarioBrowser({ meta, onPick, onDetails }) {
 
 function Pipeline({ meta }) {
   const stages = meta.pipeline;
-  const [ico, setIco] = useState(EXAMPLE_ICO);
+  const [ico, setIco] = useState(EMPTY_ICO);
   const [docs, setDocs] = useState("");
   const [results, setResults] = useState({});
   const [gateAt, setGateAt] = useState(null);
@@ -306,7 +306,7 @@ function Pipeline({ meta }) {
 
   const failedAt = stages.findIndex((s) => ["error", "rejected"].includes(results[s.key]?.status));
   const mainFields = ["po_system", "sender_component", "sender_interface", "namespace", "receiver_component", "po_export"];
-  const moreFields = Object.keys(EXAMPLE_ICO).filter((f) => !mainFields.includes(f));
+  const moreFields = Object.keys(EMPTY_ICO).filter((f) => !mainFields.includes(f));
 
   const field = (f) => {
     const [lbl, kind] = FIELD_META[f];
@@ -341,7 +341,7 @@ function Pipeline({ meta }) {
         <div className="row">
           <button className="primary" disabled={running || !meta.configured} onClick={start}>Run pipeline</button>
           <button className="ghost" disabled={running} onClick={() => { setResults({}); setGateAt(null); }}>Reset</button>
-          <button className="ghost" disabled={running} onClick={() => setIco(EXAMPLE_ICO)}>Load example</button>
+          <button className="ghost" disabled={running} onClick={() => setIco(EMPTY_ICO)}>Clear</button>
         </div>
         {!meta.configured && <div className="warn">Set OPENROUTER_API_KEY in .env and restart to run agents.</div>}
       </div>
